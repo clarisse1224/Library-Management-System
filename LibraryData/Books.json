@@ -1,0 +1,5 @@
+[
+  { "BookId": 1, "Title": "Clean Code", "Author": "Robert C. Martin", "TotalCopies": 3, "AvailableCopies": 3 },
+  { "BookId": 2, "Title": "Head First Design Patterns", "Author": "Eric Freeman", "TotalCopies": 2, "AvailableCopies": 2 },
+  { "BookId": 3, "Title": "To Kill a Mockingbird", "Author": "Harper Lee", "TotalCopies": 2, "AvailableCopies": 2 }
+]
