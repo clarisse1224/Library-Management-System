@@ -1,3 +1,6 @@
 <Solution>
   <Project Path="Library Management System.csproj" />
+  <Project Path="LibraryData/LibraryData.csproj" />
+  <Project Path="LibraryBusinessLogic/LibraryBusinessLogic.csproj" />
+  <Project Path="LibraryForms/LibraryForms.csproj" />
 </Solution>

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -7,5 +7,18 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="LibraryData\**" />
+    <Compile Remove="LibraryBusinessLogic\**" />
+    <Compile Remove="LibraryForms\**" />
+    <EmbeddedResource Remove="LibraryData\**;LibraryBusinessLogic\**;LibraryForms\**" />
+    <None Remove="LibraryData\**;LibraryBusinessLogic\**;LibraryForms\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="LibraryBusinessLogic\LibraryBusinessLogic.csproj" />
+    <ProjectReference Include="LibraryData\LibraryData.csproj" />
+  </ItemGroup>
 
 </Project>
