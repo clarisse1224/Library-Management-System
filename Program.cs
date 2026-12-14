@@ -36,8 +36,15 @@ namespace Library_Management_System
             }
             while (true)
             {
-                Console.WriteLine("\n1 - Issue book  2 - Return book  3 - View books  4 - Add book  5 - Delete book  6 - Register student  7 - Overdue list  8 - Logout");
-                string? option = Ask("Option: ");
+                Console.WriteLine("\nEnter 1 - to Issue book");
+                Console.WriteLine("Enter 2 - to Return book");
+                Console.WriteLine("Enter 3 - to View books");
+                Console.WriteLine("Enter 4 - to Add book");
+                Console.WriteLine("Enter 5 - to Delete book");
+                Console.WriteLine("Enter 6 - to Register student");
+                Console.WriteLine("Enter 7 - to View overdue list");
+                Console.WriteLine("Enter 8 - to Logout");
+                string? option = Ask("Enter your option: ");
                 if (option == null) return;
 
                 switch (option)
@@ -91,7 +98,10 @@ namespace Library_Management_System
             Console.WriteLine("Welcome to your Library Account!!");
             while (true)
             {
-                Console.WriteLine("\n1 - View borrowed books  2 - Return a book  3 - History  4 - Exit");
+                Console.WriteLine("\nEnter 1 - to View borrowed books");
+                Console.WriteLine("Enter 2 - to Return a book");
+                Console.WriteLine("Enter 3 - to View history");
+                Console.WriteLine("Enter 4 - to Exit");
                 string? option = Ask("Enter your option: ");
                 if (option == null) return;
 
