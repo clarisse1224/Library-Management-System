@@ -47,6 +47,7 @@ namespace LibraryForms
 
         private void btnDeleteBook_Click(object? sender, EventArgs e)
         {
+            // Column name stays "BookId" (it comes from the Book property); only the header text is changed
             if (Selected(gBooks, "BookId") is int id) Done(bookLogic.DeleteBook(id));
         }
 
@@ -71,7 +72,7 @@ namespace LibraryForms
 
         private void btnReturn_Click(object? sender, EventArgs e)
         {
-            if (Selected(gBorrow, "RecordId") is int id) Done(borrowLogic.ReturnBook(id));
+            if (Selected(gBorrow, "RecordID") is int id) Done(borrowLogic.ReturnBook(id));
         }
 
         private void btnRegister_Click(object? sender, EventArgs e)
@@ -103,10 +104,13 @@ namespace LibraryForms
         void RefreshAll()
         {
             gBooks.DataSource = bookLogic.GetAllBooks();
+            if (gBooks.Columns["BookId"] is DataGridViewColumn bookIdCol)
+                bookIdCol.HeaderText = "BookID";
+
             gStudents.DataSource = studentLogic.GetAllStudents();
             gBorrow.DataSource = borrowLogic.GetAllActiveBorrowings().Select(d => new
             {
-                RecordId = d.Record.RecordId,
+                RecordID = d.Record.RecordId,
                 d.StudentName,
                 d.BookTitle,
                 Due = d.Record.DueDate.ToString("yyyy-MM-dd"),

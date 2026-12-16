@@ -34,14 +34,14 @@ namespace LibraryForms
 
         private void btnReturn_Click(object? sender, EventArgs e)
         {
-            if (gActive.CurrentRow?.Cells["RecordId"].Value is not int id) return;
+            if (gActive.CurrentRow?.Cells["RecordID"].Value is not int id) return;
             MessageBox.Show(logic.ReturnBook(id, number).Message);
             RefreshAll();
         }
 
         static object Row(BorrowDetail d) => new
         {
-            RecordId = d.Record.RecordId,
+            RecordID = d.Record.RecordId,
             Book = d.BookTitle,
             Borrowed = d.Record.BorrowDate.ToString("yyyy-MM-dd"),
             Due = d.Record.DueDate.ToString("yyyy-MM-dd"),
