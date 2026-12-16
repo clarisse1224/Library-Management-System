@@ -24,24 +24,72 @@ namespace LibraryForms
 
         private void AdminForm_Load(object? sender, EventArgs e) => RefreshAll();
 
-        private void btnAddBook_Click(object? sender, EventArgs e) =>
-            Done(bookLogic.AddBook(txtTitle.Text, txtAuthor.Text, int.TryParse(txtCopies.Text, out int c) ? c : 0));
+        private void btnAddBook_Click(object? sender, EventArgs e)
+        {
+            var result = bookLogic.AddBook(
+                txtTitle.Text,
+                txtAuthor.Text,
+                int.TryParse(txtCopies.Text, out int c) ? c : 0);
+
+            Done(result);
+
+            if (result.Success)
+                ClearBookInputs();
+        }
+
+        private void ClearBookInputs()
+        {
+            txtTitle.Clear();
+            txtAuthor.Clear();
+            txtCopies.Clear();
+            txtTitle.Focus();
+        }
 
         private void btnDeleteBook_Click(object? sender, EventArgs e)
         {
             if (Selected(gBooks, "BookId") is int id) Done(bookLogic.DeleteBook(id));
         }
 
-        private void btnIssue_Click(object? sender, EventArgs e) =>
-            Done(borrowLogic.IssueBook(txtIssueStudent.Text, int.TryParse(txtIssueBook.Text, out int b) ? b : -1));
+        private void btnIssue_Click(object? sender, EventArgs e)
+        {
+            var result = borrowLogic.IssueBook(
+                txtIssueStudent.Text,
+                int.TryParse(txtIssueBook.Text, out int b) ? b : -1);
+
+            Done(result);
+
+            if (result.Success)
+                ClearIssueInputs();
+        }
+
+        private void ClearIssueInputs()
+        {
+            txtIssueStudent.Clear();
+            txtIssueBook.Clear();
+            txtIssueStudent.Focus();
+        }
 
         private void btnReturn_Click(object? sender, EventArgs e)
         {
             if (Selected(gBorrow, "RecordId") is int id) Done(borrowLogic.ReturnBook(id));
         }
 
-        private void btnRegister_Click(object? sender, EventArgs e) =>
-            Done(studentLogic.RegisterStudent(txtRegNo.Text, txtRegName.Text));
+        private void btnRegister_Click(object? sender, EventArgs e)
+        {
+            var result = studentLogic.RegisterStudent(txtRegNo.Text, txtRegName.Text);
+
+            Done(result);
+
+            if (result.Success)
+                ClearStudentInputs();
+        }
+
+        private void ClearStudentInputs()
+        {
+            txtRegNo.Clear();
+            txtRegName.Clear();
+            txtRegNo.Focus();
+        }
 
         static int? Selected(DataGridView g, string col) =>
             g.CurrentRow?.Cells[col].Value is int v ? v : null;
@@ -58,9 +106,18 @@ namespace LibraryForms
             gStudents.DataSource = studentLogic.GetAllStudents();
             gBorrow.DataSource = borrowLogic.GetAllActiveBorrowings().Select(d => new
             {
-                RecordId = d.Record.RecordId, d.StudentName, d.BookTitle,
-                Due = d.Record.DueDate.ToString("yyyy-MM-dd"), d.DaysOverdue, Fine = d.CurrentFine
+                RecordId = d.Record.RecordId,
+                d.StudentName,
+                d.BookTitle,
+                Due = d.Record.DueDate.ToString("yyyy-MM-dd"),
+                d.DaysOverdue,
+                Fine = d.CurrentFine
             }).ToList();
+        }
+
+        private void txtIssueStudent_TextChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }
