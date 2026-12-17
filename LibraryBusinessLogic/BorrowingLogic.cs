@@ -46,7 +46,7 @@ namespace LibraryBusinessLogic
             bookDS.UpdateBook(book);
 
             return new OperationResult(true,
-                $"\"{book.Title}\" Successfully issued. Record ID {record.RecordId}, due {record.DueDate:yyyy-MM-dd}.");
+                $"\"{book.Title}\" successfully issued. Record ID {record.RecordId}, due {record.DueDate:yyyy-MM-dd}.");
         }
 
        

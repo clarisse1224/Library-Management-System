@@ -39,7 +39,7 @@ namespace LibraryBusinessLogic
                 return new OperationResult(false, "Cannot delete a book that is currently borrowed.");
 
             bookDS.DeleteBook(bookId);
-            return new OperationResult(true, "Book Deleted.");
+            return new OperationResult(true, "Book deleted.");
         }
     }
 }

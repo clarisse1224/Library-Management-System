@@ -18,7 +18,7 @@ namespace LibraryBusinessLogic
                 return new OperationResult(false, "That student number is already registered.");
 
             studentDS.AddStudent(new Student { StudentNumber = studentNumber, StudentName = studentName });
-            return new OperationResult(true, "Student Registered.");
+            return new OperationResult(true, "Student registered.");
         }
     }
 }
