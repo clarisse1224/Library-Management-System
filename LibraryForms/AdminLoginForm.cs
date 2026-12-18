@@ -25,10 +25,5 @@ namespace LibraryForms
         }
 
         private void btnBack_Click(object? sender, EventArgs e) => Close();
-
-        private void lblPrompt_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

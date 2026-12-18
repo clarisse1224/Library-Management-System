@@ -1,4 +1,5 @@
 using LibraryBusinessLogic;
+using LibraryData;
 
 namespace Library_Management_System
 {
@@ -11,6 +12,12 @@ namespace Library_Management_System
 
         static void Main(string[] args)
         {
+            if (!LibraryDBMSService.TestConnection(out string dbError))
+            {
+                Console.WriteLine("Cannot connect to SQL Server: " + dbError);
+                Console.WriteLine("Run LibraryDB.sql in SSMS and check the server name in LibraryDBMSService.cs.");
+                return;
+            }
             Console.WriteLine("Welcome to Library Management System");
             string? choice;
             do

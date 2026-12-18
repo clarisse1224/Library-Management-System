@@ -4,7 +4,7 @@ namespace LibraryBusinessLogic
 {
     public class StudentLogic
     {
-        StudentJsonDataService studentDS = new StudentJsonDataService();
+        StudentDBDataService studentDS = new StudentDBDataService();
 
         public Student? GetStudent(string studentNumber) => studentDS.GetStudent(studentNumber);
 
