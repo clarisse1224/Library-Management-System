@@ -4,7 +4,7 @@ namespace LibraryData
 {
     public class AdminDBDataService
     {
-        public List<Admin> RetrieveAllAdmins()
+        public List<Admin> GetAllAdmins()
         {
             var admins = new List<Admin>();
             using var conn = LibraryDBMSService.CreateConnection();
@@ -20,16 +20,7 @@ namespace LibraryData
             return admins;
         }
 
-        public bool IsAdminIdExists(string adminId)
-        {
-            if (string.IsNullOrWhiteSpace(adminId))
-                return false;
-
-            using var conn = LibraryDBMSService.CreateConnection();
-            using var cmd = new SqlCommand("SELECT COUNT(1) FROM Admin WHERE AdminID = @Id", conn);
-            cmd.Parameters.AddWithValue("@Id", adminId.Trim());
-            conn.Open();
-            return (int)cmd.ExecuteScalar()! > 0;
-        }
+        public bool IsAdminIdExists(string adminId) =>
+            GetAllAdmins().Any(a => string.Equals(a.AdminID, adminId?.Trim(), StringComparison.OrdinalIgnoreCase));
     }
 }

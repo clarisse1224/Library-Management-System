@@ -10,9 +10,9 @@ namespace LibraryBusinessLogic
         public const int LoanDays = 7;
         public const decimal FinePerDay = 5m;   
 
-        StudentDBDataService studentDS = new StudentDBDataService();
-        BookDBDataService bookDS = new BookDBDataService();
-        BorrowRecordDBDataService recordDS = new BorrowRecordDBDataService();
+        StudentJsonDataService studentDS = new StudentJsonDataService();
+        BookJsonDataService bookDS = new BookJsonDataService();
+        BorrowRecordJsonDataService recordDS = new BorrowRecordJsonDataService();
 
         public OperationResult IssueBook(string studentNumber, int bookId)
         {

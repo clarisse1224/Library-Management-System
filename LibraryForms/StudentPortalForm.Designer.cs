@@ -30,9 +30,7 @@ namespace LibraryForms
             ((System.ComponentModel.ISupportInitialize)gHistory).BeginInit();
             pnlHistory.SuspendLayout();
             SuspendLayout();
-            // 
-            // tabs
-            // 
+            
             tabs.Controls.Add(tabBorrowed);
             tabs.Controls.Add(tabHistory);
             tabs.Dock = DockStyle.Fill;
@@ -41,10 +39,7 @@ namespace LibraryForms
             tabs.SelectedIndex = 0;
             tabs.Size = new Size(850, 500);
             tabs.TabIndex = 0;
-            tabs.SelectedIndexChanged += tabs_SelectedIndexChanged;
-            // 
-            // tabBorrowed
-            // 
+            
             tabBorrowed.Controls.Add(gActive);
             tabBorrowed.Controls.Add(pnlActive);
             tabBorrowed.Location = new Point(4, 34);
@@ -52,9 +47,7 @@ namespace LibraryForms
             tabBorrowed.Size = new Size(842, 462);
             tabBorrowed.TabIndex = 0;
             tabBorrowed.Text = "Borrowed books";
-            // 
-            // gActive
-            // 
+             
             gActive.BackgroundColor = Color.GhostWhite;
             gActive.ColumnHeadersHeight = 34;
             gActive.Dock = DockStyle.Fill;
@@ -63,9 +56,7 @@ namespace LibraryForms
             gActive.RowHeadersWidth = 62;
             gActive.Size = new Size(842, 414);
             gActive.TabIndex = 0;
-            // 
-            // pnlActive
-            // 
+            
             pnlActive.BackColor = Color.Lavender;
             pnlActive.Controls.Add(lblCount);
             pnlActive.Controls.Add(btnReturn);
@@ -74,31 +65,25 @@ namespace LibraryForms
             pnlActive.Name = "pnlActive";
             pnlActive.Size = new Size(842, 48);
             pnlActive.TabIndex = 1;
-            // 
-            // lblCount
-            // 
+             
             lblCount.AutoSize = true;
             lblCount.Location = new Point(10, 15);
             lblCount.Name = "lblCount";
             lblCount.Size = new Size(323, 25);
             lblCount.TabIndex = 0;
             lblCount.Text = "You currently have 0 book(s) borrowed.";
-            // 
-            // btnReturn
-            // 
+             
             btnReturn.BackColor = Color.Purple;
             btnReturn.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnReturn.ForeColor = SystemColors.Control;
             btnReturn.Location = new Point(420, 9);
             btnReturn.Name = "btnReturn";
-            btnReturn.Size = new Size(140, 35);
+            btnReturn.Size = new Size(130, 36);
             btnReturn.TabIndex = 1;
             btnReturn.Text = "Return selected";
             btnReturn.UseVisualStyleBackColor = false;
             btnReturn.Click += btnReturn_Click;
-            // 
-            // tabHistory
-            // 
+             
             tabHistory.Controls.Add(gHistory);
             tabHistory.Controls.Add(pnlHistory);
             tabHistory.Location = new Point(4, 34);
@@ -106,9 +91,7 @@ namespace LibraryForms
             tabHistory.Size = new Size(842, 462);
             tabHistory.TabIndex = 1;
             tabHistory.Text = "History";
-            // 
-            // gHistory
-            // 
+             
             gHistory.BackgroundColor = Color.GhostWhite;
             gHistory.ColumnHeadersHeight = 34;
             gHistory.Dock = DockStyle.Fill;
@@ -117,9 +100,7 @@ namespace LibraryForms
             gHistory.RowHeadersWidth = 62;
             gHistory.Size = new Size(842, 414);
             gHistory.TabIndex = 0;
-            // 
-            // pnlHistory
-            // 
+             
             pnlHistory.BackColor = Color.Lavender;
             pnlHistory.Controls.Add(lblHistory);
             pnlHistory.Dock = DockStyle.Top;
@@ -127,18 +108,14 @@ namespace LibraryForms
             pnlHistory.Name = "pnlHistory";
             pnlHistory.Size = new Size(842, 48);
             pnlHistory.TabIndex = 1;
-            // 
-            // lblHistory
-            // 
+             
             lblHistory.AutoSize = true;
             lblHistory.Location = new Point(10, 15);
             lblHistory.Name = "lblHistory";
             lblHistory.Size = new Size(303, 25);
             lblHistory.TabIndex = 0;
             lblHistory.Text = "All your past and current borrowings";
-            // 
-            // StudentPortalForm
-            // 
+            
             ClientSize = new Size(850, 500);
             Controls.Add(tabs);
             Name = "StudentPortalForm";

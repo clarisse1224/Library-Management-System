@@ -93,9 +93,18 @@ namespace LibraryForms
             gStudents.DataSource = studentLogic.GetAllStudents();
             gBorrow.DataSource = borrowLogic.GetAllActiveBorrowings().Select(d => new
             {
-                RecordID = d.Record.RecordId, d.StudentName, d.BookTitle,
-                Due = d.Record.DueDate.ToString("yyyy-MM-dd"), d.DaysOverdue, Fine = d.CurrentFine
+                RecordID = d.Record.RecordId,
+                d.StudentName,
+                d.BookTitle,
+                Due = d.Record.DueDate.ToString("yyyy-MM-dd"),
+                d.DaysOverdue,
+                Fine = d.CurrentFine
             }).ToList();
+        }
+
+        private void tabs_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -4,8 +4,8 @@ namespace LibraryBusinessLogic
 {
     public class AuthenticationLogic
     {
-        AdminDBDataService adminDS = new AdminDBDataService();
-        StudentDBDataService studentDS = new StudentDBDataService();
+        AdminJsonDataService adminDS = new AdminJsonDataService();
+        StudentJsonDataService studentDS = new StudentJsonDataService();
 
         public bool IsAdminIdCorrect(string userinput)
         {

@@ -4,8 +4,8 @@ namespace LibraryBusinessLogic
 {
     public class BookLogic
     {
-        BookDBDataService bookDS = new BookDBDataService();
-        BorrowRecordDBDataService recordDS = new BorrowRecordDBDataService();
+        BookJsonDataService bookDS = new BookJsonDataService();
+        BorrowRecordJsonDataService recordDS = new BorrowRecordJsonDataService();
 
         public List<Book> GetAllBooks() => bookDS.RetrieveAllBooks();
 
