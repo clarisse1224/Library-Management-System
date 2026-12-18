@@ -4,26 +4,38 @@ namespace LibraryData
 {
     public class BookDBDataService
     {
-        public List<Book> GetAllBooks()
+        const string Columns = "BookId, Title, Author, TotalCopies, AvailableCopies";
+
+        static Book Map(SqlDataReader r) => new Book
+        {
+            BookId = (int)r["BookId"],
+            Title = r["Title"].ToString()!,
+            Author = r["Author"].ToString()!,
+            TotalCopies = (int)r["TotalCopies"],
+            AvailableCopies = (int)r["AvailableCopies"]
+        };
+
+        static List<Book> Query(string where, params SqlParameter[] parameters)
         {
             var books = new List<Book>();
             using var conn = LibraryDBMSService.CreateConnection();
-            using var cmd = new SqlCommand("SELECT BookId, Title, Author, TotalCopies, AvailableCopies FROM Book", conn);
+            using var cmd = new SqlCommand($"SELECT {Columns} FROM Book {where} ORDER BY BookId", conn);
+            cmd.Parameters.AddRange(parameters);
             conn.Open();
             using var reader = cmd.ExecuteReader();
-            while (reader.Read())
-                books.Add(new Book
-                {
-                    BookId = (int)reader["BookId"],
-                    Title = reader["Title"].ToString()!,
-                    Author = reader["Author"].ToString()!,
-                    TotalCopies = (int)reader["TotalCopies"],
-                    AvailableCopies = (int)reader["AvailableCopies"]
-                });
+            while (reader.Read()) books.Add(Map(reader));
             return books;
         }
 
-        public Book CreateBook(Book book)
+        public List<Book> RetrieveAllBooks() => Query("");
+
+        public Book? GetBook(int bookId) =>
+            Query("WHERE BookId = @BookId", new SqlParameter("@BookId", bookId)).FirstOrDefault();
+
+        public List<Book> SearchBooks(string keyword) =>
+            Query("WHERE Title LIKE @K OR Author LIKE @K", new SqlParameter("@K", "%" + (keyword ?? "").Trim() + "%"));
+
+        public Book AddBook(Book book)
         {
             using var conn = LibraryDBMSService.CreateConnection();
             using var cmd = new SqlCommand(
@@ -51,7 +63,7 @@ namespace LibraryData
             return cmd.ExecuteNonQuery() > 0;
         }
 
-        public bool RemoveBook(int bookId)
+        public bool DeleteBook(int bookId)
         {
             using var conn = LibraryDBMSService.CreateConnection();
             using var cmd = new SqlCommand("DELETE FROM Book WHERE BookId=@BookId", conn);

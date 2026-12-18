@@ -23,20 +23,19 @@ namespace LibraryForms
             // 
             lblTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             lblTitle.ForeColor = Color.Black;
-            lblTitle.Location = new Point(224, 20);
+            lblTitle.Location = new Point(225, 31);
             lblTitle.Name = "lblTitle";
             lblTitle.Size = new Size(420, 35);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Student Portal";
             lblTitle.TextAlign = ContentAlignment.MiddleCenter;
-            lblTitle.Click += lblTitle_Click;
             // 
             // lblPrompt
             // 
             lblPrompt.AutoSize = true;
             lblPrompt.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPrompt.ForeColor = Color.Black;
-            lblPrompt.Location = new Point(293, 91);
+            lblPrompt.Location = new Point(290, 91);
             lblPrompt.Name = "lblPrompt";
             lblPrompt.Size = new Size(165, 28);
             lblPrompt.TabIndex = 1;
@@ -48,8 +47,8 @@ namespace LibraryForms
             txtId.BackColor = Color.GhostWhite;
             txtId.BorderStyle = BorderStyle.FixedSingle;
             txtId.Font = new Font("Segoe UI", 11F);
-            txtId.ForeColor = Color.Black;
-            txtId.Location = new Point(293, 122);
+            txtId.ForeColor = SystemColors.WindowText;
+            txtId.Location = new Point(290, 122);
             txtId.Name = "txtId";
             txtId.Size = new Size(300, 37);
             txtId.TabIndex = 2;
@@ -62,7 +61,7 @@ namespace LibraryForms
             btnLogin.FlatStyle = FlatStyle.Flat;
             btnLogin.Font = new Font("Segoe UI", 11F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnLogin.ForeColor = Color.White;
-            btnLogin.Location = new Point(293, 179);
+            btnLogin.Location = new Point(290, 182);
             btnLogin.Name = "btnLogin";
             btnLogin.Size = new Size(300, 48);
             btnLogin.TabIndex = 3;
@@ -78,7 +77,7 @@ namespace LibraryForms
             btnBack.FlatStyle = FlatStyle.Flat;
             btnBack.Font = new Font("Segoe UI", 10F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnBack.ForeColor = Color.Black;
-            btnBack.Location = new Point(293, 242);
+            btnBack.Location = new Point(290, 236);
             btnBack.Name = "btnBack";
             btnBack.Size = new Size(300, 40);
             btnBack.TabIndex = 4;
